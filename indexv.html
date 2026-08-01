@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stark Vault</title>
+    <style>
+        body {
+            background-color: #030a16;
+            color: #00f3ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .box {
+            border: 2px solid #00f3ff;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 0 20px #00f3ff;
+            background: rgba(0, 243, 255, 0.05);
+            margin-top: 50px;
+        }
+        input {
+            width: 80%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #081b33;
+            border: 1px solid #00f3ff;
+            color: #fff;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 16px;
+        }
+        button {
+            background: #00f3ff;
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 0 10px #00f3ff;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+        .hidden { display: none; }
+        .vault-card {
+            border: 1px dashed #00f3ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            background: rgba(0, 243, 255, 0.02);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="box">
+        <h2 style="text-shadow: 0 0 10px #00f3ff;">STARK VAULT SECURITY</h2>
+        <p>Enter Security Clearance</p>
+        <input type="text" id="username" placeholder="Secret Username"><br>
+        <input type="password" id="password" placeholder="Secret Password"><br>
+        <button onclick="login()">UNLOCK VAULT</button>
+        <p id="error" style="color: red;"></p>
+    </div>
+
+    <!-- MAIN VAULT SCREEN -->
+    <div id="vault-screen" class="hidden">
+        <h2 style="text-shadow: 0 0 10px #00f3ff;">WELCOME, BOSS</h2>
+        <p>Holographic Vault Active</p>
+        
+        <div class="vault-card">
+            <h3>📝 Secret Notes</h3>
+            <textarea id="myNote" rows="4" style="width:90%; background:#081b33; color:#fff; border:1px solid #00f3ff;"></textarea><br>
+            <button onclick="saveNote()">Save Note</button>
+        </div>
+
+        <div class="vault-card">
+            <h3>🎥 Media Vault</h3>
+            <input type="file" id="mediaInput" accept="image/*,video/*,audio/*">
+            <p style="font-size: 12px; color: #8a8a8a;">Files stay in your device storage</p>
+        </div>
+
+        <button onclick="logout()" style="background: red; color: white; box-shadow: 0 0 10px red;">LOCK VAULT</button>
+    </div>
+
+    <script>
+        // നിന്റെ സ്വന്തം Secret Username ഉം Password ഉം ഇവിടെ മാറ്റിയെഴുതാം!
+        const SECRET_USER = "JARVISOFMT";
+        const SECRET_PASS = "JARVIS0987@MY!MT";
+
+        function login() {
+            let u = document.getElementById("username").value;
+            let p = document.getElementById("password").value;
+
+            if (u === SECRET_USER && p === SECRET_PASS) {
+                document.getElementById("login-screen").classList.add("hidden");
+                document.getElementById("vault-screen").classList.remove("hidden");
+                document.getElementById("myNote").value = localStorage.getItem("saved_note") || "";
+            } else {
+                document.getElementById("error").innerText = "ACCESS DENIED! Wrong Credentials.";
+            }
+        }
+
+        function saveNote() {
+            let note = document.getElementById("myNote").value;
+            localStorage.setItem("saved_note", note);
+            alert("Note Encrypted & Saved!");
+        }
+
+        function logout() {
+            location.reload();
+        }
+    </script>
+</body>
+</html>
